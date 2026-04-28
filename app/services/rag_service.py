@@ -32,6 +32,13 @@ async def get_rag_response(
     )
     
     relevant_docs = await retriever.ainvoke(message)
+    
+    print("\n🔍 Retrieved Documents:\n")
+    for i, doc in enumerate(relevant_docs):
+        print(f"Doc {i+1}:")
+        print(doc.page_content[:200])
+        print("-" * 50)
+    
     context = "\n\n".join([doc.page_content for doc in relevant_docs])
     
     system_prompt = HEALTH_COACH_SYSTEM.format(

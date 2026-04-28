@@ -80,7 +80,7 @@ async def generate_insights(req: InsightsRequest):
 @router.post("/insights/load-kb")
 async def load_knowledge_base():
     """Load knowledge base into vector store (admin endpoint)."""
-    from app.knowledge_base.loader import load_knowledge_base
+    from app.services.loader import load_knowledge_base
     
     try:
         chunks_loaded = await load_knowledge_base()

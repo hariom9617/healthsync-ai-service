@@ -11,7 +11,8 @@ async def init_vector_store():
     global _client, _vector_store
     _client = QdrantClient(
         url=settings.qdrant_url,
-        api_key=settings.qdrant_api_key
+        api_key=settings.qdrant_api_key,
+        timeout=180 
     )
     collections = _client.get_collections()
     names = [c.name for c in collections.collections]
